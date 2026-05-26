@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  
+  --color-gold-50: #fefdf0;
+  --color-gold-100: #fdfbe0;
+  --color-gold-200: #faf4b5;
+  --color-gold-300: #f0dfa1;
+  --color-gold-400: #ebd382;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #b59228;
+  --color-gold-700: #93731e;
+  --color-gold-800: #765b1c;
+  --color-gold-900: #624b1a;
+  --color-gold-950: #38290c;
+
+  --animate-fade-in-up: fade-in-up 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fog-scroll: fog-scroll 60s linear infinite;
+  --animate-dust-drift: dust-drift 20s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s infinite;
+  --animate-slow-pan: slow-pan 45s ease-in-out infinite alternate;
+  --animate-pulse-slow: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes fog-scroll {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  @keyframes dust-drift {
+    0%, 100% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 0.15;
+    }
+    50% {
+      transform: translateY(-20px) scale(1.1) rotate(15deg);
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes slow-pan {
+    0% {
+      transform: scale(1.02) translate(0px, 0px);
+    }
+    100% {
+      transform: scale(1.12) translate(-3%, -2%);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Base custom styles to ensure luxury layout and smooth visual immersion */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b45309; /* warm gold accent on hover */
+}
+
+/* Noise overlay styling */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+/* Luxury card gold-glow hover effects */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(223, 203, 43, 0.05);
+  border: 1px solid rgba(223, 203, 43, 0.1);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 35px rgba(223, 203, 43, 0.15);
+  border-color: rgba(223, 203, 43, 0.3);
+}

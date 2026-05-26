@@ -1,0 +1,6 @@
+{
+  "name": "Cinematic Wedding Invitation: Lake Toba",
+  "description": "Interactive majestic Batak Christian wedding invitation website with cinematic storytelling, premium typography, and an elegant Lake Toba sunrise theme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
